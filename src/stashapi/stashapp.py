@@ -30,7 +30,7 @@ class StashInterface(GQLWrapper):
         connection = CaseInsensitiveDict(conn)
 
         import stashapi.log as fallbacklogger
-        self.log = connection.get("Logger", fallbacklogger)
+        self.log = connection.get("Logger") or fallbacklogger
 
         scheme = connection.get("Scheme", "http")
         if connection.get("Domain"):
